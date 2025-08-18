@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { ApiResponseType } from './types';
+import { ApiResponseType, PaginationMeta, ValidationError } from './types';
 
 export class ApiResponse {
   static success<T>(
@@ -7,7 +7,7 @@ export class ApiResponse {
     message: string,
     data?: T,
     statusCode: number = 200,
-    meta?: any
+    meta?: PaginationMeta
   ): Response<ApiResponseType<T>> {
     const response: ApiResponseType<T> = {
       success: true,
@@ -31,7 +31,7 @@ export class ApiResponse {
     res: Response,
     message: string,
     statusCode: number = 500,
-    errors?: Record<string, unknown> | string[]
+    errors?: ValidationError[] | Record<string, string> | string[]
   ): Response<ApiResponseType<never>> {
     const response: ApiResponseType<never> = {
       success: false,
@@ -45,7 +45,7 @@ export class ApiResponse {
   static badRequest(
     res: Response,
     message: string,
-    errors?: Record<string, unknown> | string[]
+    errors?: ValidationError[] | Record<string, string> | string[]
   ): Response<ApiResponseType<never>> {
     return this.error(res, message, 400, errors);
   }
@@ -69,5 +69,13 @@ export class ApiResponse {
     message: string
   ): Response<ApiResponseType<never>> {
     return this.error(res, message, 409);
+  }
+
+  static validationError(
+    res: Response,
+    message: string,
+    errors: ValidationError[]
+  ): Response<ApiResponseType<never>> {
+    return this.error(res, message, 422, errors);
   }
 }

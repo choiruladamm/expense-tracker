@@ -3,6 +3,8 @@ import { TransactionService } from './transaction.service';
 import { TransactionController } from './transaction.controller';
 import { authMiddleware } from '../auth/auth.middleware';
 import { uploadReceipt } from '@/shared/utils/file.util';
+import { validateDto, validateQuery } from '@/shared/middlewares/validation.middleware';
+import { CreateTransactionSchema, TransactionQuerySchema, UpdateTransactionSchema } from './transaction.dto';
 
 const router = Router();
 
@@ -14,10 +16,10 @@ const transactionController = new TransactionController(transactionService);
 router.use(authMiddleware);
 
 // Basic CRUD routes
-router.get('/', transactionController.getTransactions);
-router.post('/', transactionController.createTransaction);
+router.get('/', validateQuery(TransactionQuerySchema), transactionController.getTransactions);
+router.post('/', validateDto(CreateTransactionSchema), transactionController.createTransaction);
 router.get('/:id', transactionController.getTransactionById);
-router.put('/:id', transactionController.updateTransaction);
+router.put('/:id', validateDto(UpdateTransactionSchema), transactionController.updateTransaction);
 router.delete('/:id', transactionController.deleteTransaction);
 
 // File upload routes

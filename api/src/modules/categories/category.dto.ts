@@ -1,13 +1,22 @@
 import { z } from 'zod';
 
 export const CreateCategorySchema = z.object({
-  name: z.string().min(1, 'Name is required').max(50, 'Name too long'),
+  name: z
+    .string()
+    .min(1, 'Category name is required')
+    .max(50, 'Category name must be less than 50 characters')
+    .trim(),
   color: z
     .string()
-    .regex(/^#[0-9A-Fa-f]{6}$/, 'Invalid color format')
+    .regex(
+      /^#[0-9A-Fa-f]{6}$/,
+      'Color must be a valid hex format (e.g., #FF6B6B)'
+    )
     .default('#6366f1'),
   icon: z.string().optional(),
-  type: z.enum(['INCOME', 'EXPENSE']),
+  type: z.enum(['INCOME', 'EXPENSE'], {
+    error: () => ({ message: 'Type must be either "INCOME" or "EXPENSE"' }),
+  }),
 });
 
 export const UpdateCategorySchema = CreateCategorySchema.partial();

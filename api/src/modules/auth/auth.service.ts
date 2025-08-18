@@ -146,7 +146,7 @@ export class AuthService {
       });
     }
   }
-  
+
   async changePassword(userId: string, data: ChangePasswordDto): Promise<void> {
     // Get user with password
     const user = await prisma.user.findUnique({
@@ -158,9 +158,18 @@ export class AuthService {
       throw new Error('User not found');
     }
 
+    const isCurrentPasswordValid = await bcrypt.compare(
+      data.currentPassword,
+      user.password
+    );
+
+    if (!isCurrentPasswordValid) {
+      throw new Error('Current password is incorrect');
+    }
+
     // Verify current password
     const isSamePassword = await bcrypt.compare(
-      data.currentPassword,
+      data.newPassword,
       user.password
     );
     if (isSamePassword) {

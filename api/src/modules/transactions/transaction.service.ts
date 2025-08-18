@@ -1,7 +1,7 @@
 import { prisma } from '@/shared/config/database';
 import {
   CreateTransactionDto,
-  TransactionFiltersDto,
+  TransactionQueryDto,
   UpdateTransactionDto,
 } from './transaction.dto';
 import {
@@ -67,7 +67,7 @@ export class TransactionService {
 
   async getTransactions(
     userId: string,
-    filters: TransactionFiltersDto
+    filters: TransactionQueryDto
   ): Promise<TransactionsPaginated> {
     const page = Number(filters.page) || 1;
     const limit = Math.min(Number(filters.limit) || 10, 100); // Max 100 items per page
@@ -82,15 +82,6 @@ export class TransactionService {
 
     // Category filter
     if (filters.categoryId) {
-      // Validate category belongs to user
-      const category = await prisma.category.findFirst({
-        where: { id: filters.categoryId, userId },
-      });
-
-      if (!category) {
-        throw new Error('Category not found or does not belong to user');
-      }
-
       where.categoryId = filters.categoryId;
     }
 
