@@ -32,7 +32,7 @@ A comprehensive RESTful API for personal expense tracking built with Node.js, Ty
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/choiruladamm/expense-tracker
    cd expense-tracker-api
    ```
 
@@ -613,7 +613,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🤝 Support
 
-For support, email [your-email@example.com] or create an issue in the repository.
+For support, email [choiruladamm@gmail.com] or create an issue in the repository.
 
 ---
 
